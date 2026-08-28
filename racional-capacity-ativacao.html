@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacity M0 — Ativação · Agosto/2026</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #f4f4f6; color: #3e3e3e; line-height: 1.55; padding: 28px 16px; }
+  .page { max-width: 1560px; margin: 0 auto; }
+
+  .topbar { height: 4px; background: #EA1D2C; border-radius: 2px 2px 0 0; }
+  header { background: #fff; padding: 22px 28px 20px; border-radius: 0 0 8px 8px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06); margin-bottom: 20px; }
+  .badge-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .ifood-badge { background: #EA1D2C; color: #fff; font-weight: 800; font-size: 12px;
+    padding: 3px 11px; border-radius: 4px; }
+  .period { color: #9a9a9a; font-size: 12px; font-weight: 600; }
+  h1 { font-size: 23px; color: #1c1c1c; font-weight: 800; letter-spacing: -.3px; }
+  h1 .red { color: #EA1D2C; }
+  .subtitle { color: #7a7a7a; font-size: 13px; margin-top: 6px; max-width: 980px; }
+
+  section { background: #fff; border-radius: 8px; padding: 22px 28px; margin-bottom: 20px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06); }
+  .sec-label { font-size: 10px; font-weight: 700; color: #c4c4c4; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 14px; }
+  h2 { font-size: 17px; color: #1c1c1c; font-weight: 800; margin-bottom: 10px; }
+  p { font-size: 13.5px; color: #4a4a4a; margin-bottom: 10px; }
+
+  .grid { display: grid; gap: 12px; }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 860px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+
+  .card { border: 1px solid #e9e9ec; border-radius: 8px; padding: 14px 16px; background: #fafafa; }
+  .card.hot { background: #fef2f2; border-color: #fecaca; }
+  .card.good { background: #f2f9f4; border-color: #cde9d2; }
+  .card .k { font-size: 10px; font-weight: 700; color: #9a9a9a; text-transform: uppercase; letter-spacing: .5px; }
+  .card .v { font-size: 24px; font-weight: 800; color: #1c1c1c; margin: 4px 0 2px; }
+  .card .v.red { color: #EA1D2C; }
+  .card .v.green { color: #1a7f37; }
+  .card .v.amber { color: #bf8700; }
+  .card .d { font-size: 11.5px; color: #8a8a8a; }
+
+  .callout { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 14px 16px; margin: 12px 0; }
+  .callout b { color: #c8102e; }
+  .callout.warn { background: #fff8e6; border-color: #f0dcae; }
+  .callout.warn b { color: #8a6100; }
+  .callout.ok { background: #f2f9f4; border: 1px solid #cde9d2; }
+  .callout.ok b { color: #1a7f37; }
+
+  .formula { background: #1c1c1c; color: #fafafa; border-radius: 8px; padding: 18px 22px;
+    font-family: 'SFMono-Regular', 'Menlo', 'Consolas', monospace; font-size: 15px; margin: 12px 0; }
+  .formula .hl { color: #EA1D2C; font-weight: 700; }
+  .formula .op { color: #fca5a5; font-weight: 700; }
+  .formula .dim { color: #7d8b99; font-size: 12px; }
+
+  .lead-block { margin-bottom: 22px; }
+  .lead-head { display: flex; align-items: baseline; gap: 12px; padding: 10px 14px;
+    border-radius: 8px 8px 0 0; color: #fff; }
+  .lead-head .ln { font-size: 16px; font-weight: 800; letter-spacing: -.2px; }
+  .lead-head .lm { font-size: 12px; opacity: .92; }
+  .lead-head .meta { margin-left: auto; font-size: 12px; font-weight: 700; opacity: .95; }
+  .lead-head .lv { font-size: 15px; font-weight: 800; margin-left: 8px; }
+  .lead-head.roberta{ background: #7a0f18; }
+  .lead-head.julio  { background: #991B1B; }
+  .lead-head.amanda { background: #EA1D2C; }
+  .lead-head.semmap { background: #6b6b70; }
+
+  .lead-body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; border: 1px solid #ececef;
+    border-top: none; border-radius: 0 0 8px 8px; }
+  @media (max-width: 1120px) { .lead-body { grid-template-columns: 1fr; } }
+
+  .table-wrap { overflow-x: auto; border-right: 1px solid #ececef; }
+  @media (max-width: 1120px) { .table-wrap { border-right: none; border-bottom: 1px solid #ececef; } }
+
+  table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  th { text-align: right; font-size: 9px; font-weight: 700; color: #9a9a9a; text-transform: uppercase;
+    letter-spacing: .3px; padding: 8px 6px; border-bottom: 2px solid #ececef; white-space: nowrap; }
+  th:first-child, td:first-child { text-align: left; }
+  th.meta, td.meta { background: #fdf5f5; font-weight: 800; color: #cf222e; }
+  th.vol-h, td.vol-h { border-left: 2px solid #ececef; }
+  td { padding: 6px 6px; border-bottom: 1px solid #f1f1f3; text-align: right; white-space: nowrap; }
+  td.name { font-weight: 600; color: #1c1c1c; }
+  td.num { font-variant-numeric: tabular-nums; }
+  td.vol, td.cnv { text-align: left; }
+  tr.total td { background: #fafafa; font-weight: 700; border-top: 2px solid #ececef; }
+  tr.new td { color: #b0b0b0; font-style: italic; }
+  tr.flag td { background: #fff8e6; }
+  .sen { font-size: 9px; color: #9a9a9a; font-weight: 500; margin-left: 4px; }
+  .up { color: #1a7f37; font-weight: 700; } .down { color: #cf222e; font-weight: 700; }
+  .neutral { color: #9a9a9a; }
+  .pill { display: inline-block; padding: 1px 7px; border-radius: 10px; font-size: 10.5px; font-weight: 700; }
+  .pill.up { background: #e6f4ea; color: #1a7f37; }
+  .pill.down { background: #fde8ea; color: #cf222e; }
+  .pill.flat { background: #f0f0f2; color: #9a9a9a; }
+
+  /* Coluna Volume */
+  .vol-tag { display: inline-block; font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 9px; white-space: nowrap; }
+  .vol-tag.dentro { background: #e6f4ea; color: #1a7f37; }
+  .vol-tag.acima  { background: #fde8ea; color: #cf222e; }
+  .vol-tag.abaixo { background: #fff3e0; color: #bf8700; }
+  /* Coluna Conversão */
+  .conv-tag { display: inline-block; font-size: 9.5px; font-weight: 800; padding: 2px 8px; border-radius: 9px; white-space: nowrap; }
+  .conv-tag.op { background: #f0f0f2; color: #6b6b70; }
+  .conv-tag.ok { background: #e6f4ea; color: #1a7f37; }
+
+  .side-panel { background: #fbfbfc; padding: 12px 14px; }
+  .side-title { font-size: 9.5px; font-weight: 700; color: #9a9a9a; text-transform: uppercase;
+    letter-spacing: .5px; margin-bottom: 8px; }
+  .side-verdict { font-size: 14px; font-weight: 800; margin-bottom: 10px; }
+  .side-verdict.ok { color: #1a7f37; } .side-verdict.warn { color: #bf8700; } .side-verdict.bad { color: #cf222e; }
+  .opp { margin: 0; padding: 0; list-style: none; }
+  .opp li { font-size: 11px; color: #4a4a4a; padding: 6px 0; border-bottom: 1px solid #eeeef1; line-height: 1.45; }
+  .opp li:last-child { border-bottom: none; }
+  .opp li b { color: #1c1c1c; }
+
+  .legend { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; font-size: 11.5px; color: #7a7a7a; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+  /* Matriz volume × conversão */
+  .matrix { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 8px; }
+  .matrix .col-h { text-align: center; font-size: 10px; font-weight: 800; text-transform: uppercase;
+    letter-spacing: .4px; padding: 8px 6px; border-radius: 6px; }
+  .matrix .col-h.high { background: #e6f4ea; color: #1a7f37; }
+  .matrix .col-h.low { background: #fde8ea; color: #cf222e; }
+  .matrix .row-h { display: flex; align-items: center; justify-content: center; text-align: center;
+    font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .4px; padding: 8px 6px; border-radius: 6px; }
+  .matrix .row-h.high { background: #fde8ea; color: #cf222e; }
+  .matrix .row-h.low { background: #e6f4ea; color: #1a7f37; }
+  .matrix .cell { border-radius: 6px; padding: 14px 16px; }
+  .matrix .cell.q1 { background: #fde8ea; border: 1px solid #fecaca; }
+  .matrix .cell.q2 { background: #fff8e6; border: 1px solid #f0dcae; }
+  .matrix .cell.q3 { background: #e6f4ea; border: 1px solid #cde9d2; }
+  .matrix .cell.q4 { background: #f5f5f7; border: 1px solid #e5e5ea; }
+  .matrix .ct { font-size: 12px; font-weight: 800; margin-bottom: 9px; }
+  .matrix .ct.red { color: #cf222e; } .matrix .ct.amber { color: #bf8700; }
+  .matrix .ct.green { color: #1a7f37; } .matrix .ct.gray { color: #6b6b70; }
+  .matrix .item { font-size: 10.5px; line-height: 1.75; color: #4a4a4a; }
+  .matrix .item .pct { font-weight: 700; color: #1c1c1c; }
+  .badge-team { display: inline-block; font-size: 8px; font-weight: 800; padding: 1px 5px; border-radius: 6px;
+    margin-right: 4px; color: #fff; letter-spacing: .2px; }
+  .bt-roberta { background: #7a0f18; } .bt-julio { background: #991B1B; }
+  .bt-amanda { background: #EA1D2C; } .bt-none { background: #9a9a9a; }
+
+  pre { background: #1c1c1c; color: #e8e8e8; border-radius: 8px; padding: 18px 20px;
+    font-family: 'SFMono-Regular', 'Menlo', 'Consolas', monospace; font-size: 11.5px; line-height: 1.6;
+    overflow-x: auto; white-space: pre; margin: 10px 0; }
+  pre .c { color: #7d8b99; } pre .kw { color: #fca5a5; }
+  footer { color: #b0b0b0; font-size: 11px; text-align: right; margin-top: 6px; padding: 0 6px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar"></div>
+  <header>
+    <div class="badge-row">
+      <span class="ifood-badge">iFood · Anota Aí</span>
+      <span class="period">Ativação · M0 (agosto/2026)</span>
+    </div>
+    <h1>Capacidade do time de <span class="red">ativação</span> — M0</h1>
+    <div class="subtitle">
+      Cálculo sobre a <b>coorte M0</b> (só <code>sale_won_at</code> em agosto/2026).
+      Métrica = <b>% 5pdd delivery</b> sobre a carteira M0, contra a <b>meta da liderança</b>
+      (Roberta 44% · Julio 33% · Amanda/Vitrine 20%).
+      <b>Média ideal de projetos = ~86/EV</b> (faixa saudável 65–115).
+    </div>
+  </header>
+
+  <!-- MÉTRICA E META -->
+  <section>
+    <div class="sec-label">Métrica e meta</div>
+    <h2>% 5pdd delivery = 5pdd Delivery ÷ carteira M0</h2>
+    <div class="formula">
+      % 5pdd Delivery M0 <span class="op">=</span> <span class="hl">5pdd Delivery</span> <span class="op">÷</span> <span class="hl">Carteira M0</span><br>
+      <span class="dim">// Carteira M0 = projetos com sale_won_at em agosto/2026 atribuídos ao EV</span><br>
+      <span class="dim">// Salão medido à parte (frente/produto diferente)</span>
+    </div>
+    <div class="grid grid-4">
+      <div class="card"><div class="k">Roberta · meta</div><div class="v amber">44%</div><div class="d">11 EV · meta de conversão de 5pdd delivery</div></div>
+      <div class="card"><div class="k">Julio Ornelas · meta</div><div class="v green">33%</div><div class="d">10 EV</div></div>
+      <div class="card hot"><div class="k">Amanda (Vitrine) · meta</div><div class="v red">20%</div><div class="d">6 EV (2 sem dados)</div></div>
+      <div class="card good"><div class="k">Média ideal de projetos</div><div class="v green">86</div><div class="d">por EV · faixa saudável 65–115</div></div>
+    </div>
+  </section>
+
+  <!-- CÁLCULO RACIONAL -->
+  <section>
+    <div class="sec-label">Cálculo racional com base em dados</div>
+    <h2>O número por trás da régua — Lei de Little</h2>
+    <p>
+      Dá para chegar num número calculado, não só observado. A fórmula clássica de capacity de qualquer
+      operação é a <b>Lei de Little</b>: relaciona o trabalho em andamento (WIP), o ritmo de entrega
+      (throughput) e o tempo que cada item demora (tempo de ciclo).
+    </p>
+    <div class="formula">
+      WIP <span class="op">=</span> Throughput <span class="op">×</span> Tempo de ciclo<br>
+      <span class="dim">// WIP = projetos em aberto simultâneos (a "carga" real de cada EV)</span><br>
+      <span class="dim">// Throughput = ativações entregues por mês (a meta)</span><br>
+      <span class="dim">// Tempo de ciclo = dias entre sale_won_at e o 5pdd delivery</span>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom:14px">
+      <div class="card"><div class="k">Tempo de ciclo (medido)</div><div class="v red">5 dias</div>
+        <div class="d">mediana ganho → 5pdd delivery (todo o time). Média ~6 dias.</div></div>
+      <div class="card"><div class="k">Faixa de ciclo</div><div class="v">3–7,5 dias</div>
+        <div class="d">melhor (Júlia/M.Paula 3d) → pior (Sabrina/Rayssa 7,5d)</div></div>
+      <div class="card good"><div class="k">Ex.: EV que ativa 45/mês</div><div class="v green">≈ 10 em aberto</div>
+        <div class="d">45 × (5/22 dias úteis) ≈ 10 projetos simultâneos saudáveis</div></div>
+    </div>
+
+    <div class="callout" style="margin-bottom:4px">
+      <b>A conclusão que muda o racional:</b> o tempo de ciclo é só <b>5 dias</b> — então o projeto não fica
+      muito tempo "na mão". O que a Lei de Little revela é que a <b>carteira mensal (86–112) NÃO é o WIP</b>.
+      O WIP real (projetos em aberto ao mesmo tempo) é <b>~10</b>. A carteira mensal é o <b>fluxo de entrada</b>,
+      não a carga simultânea. Ou seja: o problema nunca foi volume na mão — foi <b>conversão</b> (entra 100/mês,
+      ativa só 20–40). A régua de 115 continua útil para achar atribuição quebrada, mas o "capacity" real se
+      mede assim.
+    </div>
+  </section>
+
+  <!-- RÉGUA DE VOLUME -->
+  <section>
+    <div class="sec-label">Régua de volume de projetos</div>
+    <h2>Como chegamos na média ideal de 86 e no limite de 115</h2>
+    <p>
+      O racional não é uma fórmula estatística — é a <b>observação direta dos dados</b>, usando o time
+      mais saudável como referência e o time sobrecarregado como contraprova.
+    </p>
+
+    <div class="formula" style="font-size:13px;line-height:1.8">
+      <span class="dim">Passo 1 — Quem é o benchmark?</span><br>
+      Time do <span class="hl">Julio</span> = grupo mais saudável.<br>
+      Carteiras: 69, 79, 83, 88, 89, 89, 90, 92, 92, 93<br>
+      <span class="op">→</span> Média = <span class="hl">86</span> · Mediana = 89 · Faixa = 69–93<br><br>
+      <span class="dim">Passo 2 — Quem está sobrecarregado (contraprova)?</span><br>
+      Talita = 225, Amanda = 376–408, Luanna = 267<br>
+      Todos com volume &gt;200 e conversão ≤ 5%<br>
+      <span class="op">→</span> Acima de ~200 é impossível individualmente<br><br>
+      <span class="dim">Passo 3 — Onde está o miolo da Roberta?</span><br>
+      Carteiras: 85, 92, 99, 107, 109, 110, 111, 112<br>
+      <span class="op">→</span> Média = 103 · Faixa = 85–112<br><br>
+      <span class="dim">Passo 4 — Onde cortar "acima da média"?</span><br>
+      O time saudável (Julio) vai até 93.<br>
+      O miolo da Roberta vai até 112, mas já está no limite.<br>
+      <span class="op">→</span> Corte = <span class="hl">115</span> (a fronteira entre o miolo da Roberta e a Talita)<br>
+      <span class="op">→</span> Corte inferior = <span class="hl">65</span> (abaixo da menor carteira do Julio)
+    </div>
+
+    <div class="grid grid-3" style="margin-top:16px">
+      <div class="card good"><div class="k">🟢 Dentro da média</div><div class="v green">65–115</div>
+        <div class="d">Volume saudável. O EV tem projetos na medida certa.</div></div>
+      <div class="card hot"><div class="k">🔴 Acima (capacity em risco)</div><div class="v red">&gt; 115</div>
+        <div class="d">Excesso de projetos na carteira. Risco de não dar vazão — sobrecarga.</div></div>
+      <div class="card"><div class="k">🟡 Abaixo (oportunidade)</div><div class="v amber">&lt; 65</div>
+        <div class="d">Pouca base. Tem oportunidade de receber mais projetos.</div></div>
+    </div>
+
+    <div class="callout ok" style="margin-bottom:4px">
+      <b>Resumo:</b> 115 não é um número mágico — é o ponto onde a faixa da Roberta (até 112) termina
+      e a zona de atribuição quebrada (Talita 225, Amanda 376+) começa. O <b>ideal (~86)</b> é a média
+      do Julio, o time mais saudável. O <b>piso (~65)</b> é o menor valor dentro do time saudável.
+    </div>
+  </section>
+
+  <!-- MATRIZ VOLUME × CONVERSÃO -->
+  <section>
+    <div class="sec-label">Matriz · volume × conversão por time</div>
+    <h2>Onde cada time está</h2>
+    <p>Eixo vertical = volume (projetos). Eixo horizontal = conversão (% 5pdd delivery). O ideal é o
+    quadrante verde (volume saudável + conversão alta).</p>
+    <div class="matrix">
+      <div class="col-h high" style="grid-column:2">Conversão ALTA (≥ 30%)</div>
+      <div class="col-h low" style="grid-column:3">Conversão BAIXA (&lt; 30%)</div>
+      <div class="row-h high">Volume<br>ALTO<br>(&gt; 115)</div>
+      <div class="cell q2"><div class="ct amber">🟡 Volume alto + converte bem</div>
+        <div class="item">(vazio hoje — seria o EV ideal em escala)</div></div>
+      <div class="cell q1"><div class="ct red">🔴 Sobrecarga / atribuição</div>
+        <div class="item">
+          <span class="badge-team bt-amanda">A</span>Pablo <span class="pct">3,2%</span> · 408<br>
+          <span class="badge-team bt-amanda">A</span>Ariadiny <span class="pct">3,0%</span> · 404<br>
+          <span class="badge-team bt-amanda">A</span>Yohan <span class="pct">4,5%</span> · 396<br>
+          <span class="badge-team bt-amanda">A</span>Rayssa <span class="pct">2,9%</span> · 376<br>
+          <span class="badge-team bt-none">?</span>Luanna <span class="pct">2,2%</span> · 267<br>
+          <span class="badge-team bt-roberta">R</span>Talita <span class="pct">4,4%</span> · 225
+        </div></div>
+      <div class="row-h low">Volume<br>BAIXO<br>(&lt; 115)</div>
+      <div class="cell q3"><div class="ct green">✅ Saudável</div>
+        <div class="item">
+          <span class="badge-team bt-julio">J</span>Isabelle <span class="pct">42%</span> · 69<br>
+          <span class="badge-team bt-julio">J</span>Rafael <span class="pct">36%</span> · 88<br>
+          <span class="badge-team bt-julio">J</span>Beatriz <span class="pct">33%</span> · 90<br>
+          <span class="badge-team bt-roberta">R</span>Melissa <span class="pct">35,5%</span> · 110<br>
+          <span class="badge-team bt-roberta">R</span>Ivan <span class="pct">72,7%</span> · 11<br>
+          <span class="badge-team bt-roberta">R</span>Thais <span class="pct">100%</span> · 4
+        </div></div>
+      <div class="cell q4"><div class="ct gray">🎯 Falta conversão (volume ok)</div>
+        <div class="item">
+          <span class="badge-team bt-roberta">R</span>Jéssica <span class="pct">23,4%</span> · 111<br>
+          <span class="badge-team bt-roberta">R</span>Carolina <span class="pct">18,8%</span> · 112<br>
+          <span class="badge-team bt-roberta">R</span>Mariana <span class="pct">21,1%</span> · 109<br>
+          <span class="badge-team bt-roberta">R</span>Maike <span class="pct">21,5%</span> · 107<br>
+          <span class="badge-team bt-roberta">R</span>Sabrina <span class="pct">25,3%</span> · 99<br>
+          <span class="badge-team bt-roberta">R</span>Júlia <span class="pct">23,9%</span> · 92<br>
+          <span class="badge-team bt-roberta">R</span>Julio C. <span class="pct">21,2%</span> · 85<br>
+          <span class="badge-team bt-julio">J</span>Robson <span class="pct">30,4%</span> · 92<br>
+          <span class="badge-team bt-julio">J</span>M.Paula <span class="pct">30,4%</span> · 79<br>
+          <span class="badge-team bt-julio">J</span>P.Souza <span class="pct">30,3%</span> · 89<br>
+          <span class="badge-team bt-julio">J</span>Silvio <span class="pct">30,1%</span> · 83<br>
+          <span class="badge-team bt-julio">J</span>Giovana <span class="pct">28,1%</span> · 89<br>
+          <span class="badge-team bt-julio">J</span>M.Eduarda <span class="pct">27,2%</span> · 92<br>
+          <span class="badge-team bt-julio">J</span>Thalyta <span class="pct">23,7%</span> · 93
+        </div></div>
+    </div>
+  </section>
+
+  <!-- TABELAS POR LIDERANÇA -->
+  <section>
+    <div class="sec-label">Detalhe por executivo — M0</div>
+    <h2>Volume × conversão por executivo</h2>
+    <p>Carteira = projetos com <code>sale_won_at</code> em agosto. Últimas colunas: <b>Volume</b>
+    (dentro/acima/abaixo da média ideal de 86) e <b>Conversão</b> (dentro da meta ou oportunidade).</p>
+
+    <!-- ROBERTA -->
+    <div class="lead-block">
+      <div class="lead-head roberta"><span class="ln">Roberta</span><span class="lm">Coordenação · 11 executivos</span>
+        <span class="meta">META 44%</span><span class="lv">17,5%</span></div>
+      <div class="lead-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Executivo</th><th>Carteira</th><th>1pdd</th><th>5pdd Del</th><th class="meta">% Del</th><th>vs 44%</th>
+              <th>5pdd Sal</th><th>% Sal</th><th>WIP</th><th class="vol-h">Volume</th><th>Conversão</th>
+            </tr></thead>
+            <tbody>
+              <tr><td class="name">Melissa Modesto<span class="sen">Jr</span></td><td class="num">110</td><td class="num">68</td><td class="num">39</td><td class="num meta">35,5%</td><td class="down">−8,5</td><td class="num">27</td><td class="num">24,5%</td><td class="num">63</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Jéssica Rosa<span class="sen">Pl</span></td><td class="num">111</td><td class="num">72</td><td class="num">26</td><td class="num meta">23,4%</td><td class="down">−20,6</td><td class="num">11</td><td class="num">9,9%</td><td class="num">78</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Sabrina Mazao<span class="sen">Jr</span></td><td class="num">99</td><td class="num">59</td><td class="num">25</td><td class="num meta">25,3%</td><td class="down">−18,7</td><td class="num">15</td><td class="num">15,2%</td><td class="num">69</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Júlia Carratu Nobre Baccarini<span class="sen">Jr</span></td><td class="num">92</td><td class="num">55</td><td class="num">22</td><td class="num meta">23,9%</td><td class="down">−20,1</td><td class="num">12</td><td class="num">13,0%</td><td class="num">64</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Julio Cesar Amaral da Silva<span class="sen">Jr</span></td><td class="num">85</td><td class="num">51</td><td class="num">18</td><td class="num meta">21,2%</td><td class="down">−22,8</td><td class="num">11</td><td class="num">12,9%</td><td class="num">61</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Mariana Guerra Fagundes Alves<span class="sen">Jr</span></td><td class="num">109</td><td class="num">63</td><td class="num">23</td><td class="num meta">21,1%</td><td class="down">−22,9</td><td class="num">13</td><td class="num">11,9%</td><td class="num">79</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Carolina Guerra Duarte Ruas<span class="sen">Jr</span></td><td class="num">112</td><td class="num">58</td><td class="num">21</td><td class="num meta">18,8%</td><td class="down">−25,3</td><td class="num">16</td><td class="num">14,3%</td><td class="num">82</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Maike Figueiredo<span class="sen">Pl</span></td><td class="num">107</td><td class="num">57</td><td class="num">23</td><td class="num meta">21,5%</td><td class="down">−22,5</td><td class="num">8</td><td class="num">7,5%</td><td class="num">80</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr class="flag"><td class="name">Talita Duarte<span class="sen">Sr</span></td><td class="num">225</td><td class="num">39</td><td class="num">10</td><td class="num meta">4,4%</td><td class="down">−39,6</td><td class="num">8</td><td class="num">3,6%</td><td class="num">212</td><td class="vol"><span class="vol-tag acima">🔴 Acima</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Ivan de Souza Pinto<span class="sen">Jr</span></td><td class="num">11</td><td class="num">10</td><td class="num">8</td><td class="num meta">72,7%</td><td class="up">+28,7</td><td class="num">4</td><td class="num">36,4%</td><td class="num">3</td><td class="vol"><span class="vol-tag abaixo">🟡 Abaixo</span></td><td class="cnv"><span class="conv-tag ok">✅ Na meta</span></td></tr>
+              <tr><td class="name">Thais Aguiar<span class="sen">Pl</span></td><td class="num">4</td><td class="num">4</td><td class="num">4</td><td class="num meta">100%</td><td class="up">+56,0</td><td class="num">1</td><td class="num">25,0%</td><td class="num">0</td><td class="vol"><span class="vol-tag abaixo">🟡 Abaixo</span></td><td class="cnv"><span class="conv-tag ok">✅ Na meta</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="side-panel">
+          <div class="side-title">Diagnóstico · meta 44%</div>
+          <div class="side-verdict bad">17,5% · ninguém na meta</div>
+          <ul class="opp">
+            <li><b>8 no volume certo</b> (85–112) mas todos com <b>conversão abaixo da meta</b> — o gargalo é 1pdd→5pdd.</li>
+            <li><b>Talita</b> — acima (225) = atribuição, corrigir responsável.</li>
+            <li><b>Ivan / Thais</b> — abaixo (11 e 4), convertem acima da meta → redistribuir volume pra eles.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- JULIO -->
+    <div class="lead-block">
+      <div class="lead-head julio"><span class="ln">Julio Ornelas</span><span class="lm">Supervisão · 10 executivos</span>
+        <span class="meta">META 33%</span><span class="lv">30,1%</span></div>
+      <div class="lead-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Executivo</th><th>Carteira</th><th>1pdd</th><th>5pdd Del</th><th class="meta">% Del</th><th>vs 33%</th>
+              <th>5pdd Sal</th><th>% Sal</th><th>WIP</th><th class="vol-h">Volume</th><th>Conversão</th>
+            </tr></thead>
+            <tbody>
+              <tr><td class="name">Isabelle Lima<span class="sen">Pl</span></td><td class="num">69</td><td class="num">56</td><td class="num">29</td><td class="num meta">42,0%</td><td class="up">+9,0</td><td class="num">12</td><td class="num">17,4%</td><td class="num">37</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag ok">✅ Na meta</span></td></tr>
+              <tr><td class="name">Rafael Nogueira Barros<span class="sen">Jr</span></td><td class="num">88</td><td class="num">61</td><td class="num">32</td><td class="num meta">36,4%</td><td class="up">+3,4</td><td class="num">16</td><td class="num">18,2%</td><td class="num">51</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag ok">✅ Na meta</span></td></tr>
+              <tr><td class="name">Beatriz Eneas<span class="sen">Pl</span></td><td class="num">90</td><td class="num">60</td><td class="num">30</td><td class="num meta">33,3%</td><td class="up">+0,3</td><td class="num">20</td><td class="num">22,2%</td><td class="num">53</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag ok">✅ Na meta</span></td></tr>
+              <tr><td class="name">Robson Figueiredo<span class="sen">Pl</span></td><td class="num">92</td><td class="num">74</td><td class="num">28</td><td class="num meta">30,4%</td><td class="down">−2,6</td><td class="num">23</td><td class="num">25,0%</td><td class="num">57</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Maria Paula Mendes Miranda<span class="sen">Jr</span></td><td class="num">79</td><td class="num">52</td><td class="num">24</td><td class="num meta">30,4%</td><td class="down">−2,6</td><td class="num">21</td><td class="num">26,6%</td><td class="num">49</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Pablo Souza<span class="sen">Jr</span></td><td class="num">89</td><td class="num">56</td><td class="num">27</td><td class="num meta">30,3%</td><td class="down">−2,7</td><td class="num">21</td><td class="num">23,6%</td><td class="num">56</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Silvio Moretti<span class="sen">Pl</span></td><td class="num">83</td><td class="num">47</td><td class="num">25</td><td class="num meta">30,1%</td><td class="down">−2,9</td><td class="num">11</td><td class="num">13,3%</td><td class="num">54</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Giovana Piconi<span class="sen">Jr</span></td><td class="num">89</td><td class="num">47</td><td class="num">25</td><td class="num meta">28,1%</td><td class="down">−4,9</td><td class="num">15</td><td class="num">16,9%</td><td class="num">59</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Maria Eduarda Schutz Rodrigues<span class="sen">Jr</span></td><td class="num">92</td><td class="num">52</td><td class="num">25</td><td class="num meta">27,2%</td><td class="down">−5,8</td><td class="num">15</td><td class="num">16,3%</td><td class="num">63</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr><td class="name">Thalyta Janote<span class="sen">Pl</span></td><td class="num">93</td><td class="num">49</td><td class="num">22</td><td class="num meta">23,7%</td><td class="down">−9,3</td><td class="num">13</td><td class="num">14,0%</td><td class="num">64</td><td class="vol"><span class="vol-tag dentro">🟢 Dentro</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="side-panel">
+          <div class="side-title">Diagnóstico · meta 33%</div>
+          <div class="side-verdict ok">30,1% · 3 na meta</div>
+          <ul class="opp">
+            <li><b>10 no volume certo</b> (69–93) — ninguém sobrecarregado nem subutilizado.</li>
+            <li><b>3 na meta</b> — Isabelle (42%), Rafael (36,4%), Beatriz (33,3%).</li>
+            <li><b>7 com oportunidade em conversão</b> (24–30%), a 2–9pp da meta. Espaço real de melhora.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- AMANDA -->
+    <div class="lead-block">
+      <div class="lead-head amanda"><span class="ln">Amanda (Vitrine)</span><span class="lm">Supervisão · 6 executivos (2 sem dados)</span>
+        <span class="meta">META 20%</span><span class="lv">3,7%</span></div>
+      <div class="lead-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Executivo</th><th>Carteira</th><th>1pdd</th><th>5pdd Del</th><th class="meta">% Del</th><th>vs 20%</th>
+              <th>5pdd Sal</th><th>% Sal</th><th>WIP</th><th class="vol-h">Volume</th><th>Conversão</th>
+            </tr></thead>
+            <tbody>
+              <tr class="flag"><td class="name">Pablo Eduardo da Silva<span class="sen">Pl</span></td><td class="num">408</td><td class="num">79</td><td class="num">13</td><td class="num meta">3,2%</td><td class="down">−16,8</td><td class="num">12</td><td class="num">2,9%</td><td class="num">387</td><td class="vol"><span class="vol-tag acima">🔴 Acima</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr class="flag"><td class="name">Ariadiny Campos<span class="sen">Jr</span></td><td class="num">404</td><td class="num">56</td><td class="num">12</td><td class="num meta">3,0%</td><td class="down">−17,0</td><td class="num">7</td><td class="num">1,7%</td><td class="num">390</td><td class="vol"><span class="vol-tag acima">🔴 Acima</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr class="flag"><td class="name">Yohan Moraes<span class="sen">Pl</span></td><td class="num">396</td><td class="num">85</td><td class="num">18</td><td class="num meta">4,5%</td><td class="down">−15,5</td><td class="num">8</td><td class="num">2,0%</td><td class="num">376</td><td class="vol"><span class="vol-tag acima">🔴 Acima</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr class="flag"><td class="name">Rayssa Soares de Lima<span class="sen">Pl</span></td><td class="num">376</td><td class="num">74</td><td class="num">11</td><td class="num meta">2,9%</td><td class="down">−17,1</td><td class="num">3</td><td class="num">0,8%</td><td class="num">364</td><td class="vol"><span class="vol-tag acima">🔴 Acima</span></td><td class="cnv"><span class="conv-tag op">🎯 Oportunidade</span></td></tr>
+              <tr class="new"><td class="name">Franscielem Bandeira Pacheco<span class="sen">Pl</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="neutral">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="vol"><span class="vol-tag abaixo">🆕 Novo</span></td><td class="cnv">—</td></tr>
+              <tr class="new"><td class="name">Leandro De Barros Duarte Limas<span class="sen">Pl</span></td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="neutral">—</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="vol"><span class="vol-tag abaixo">🆕 Novo</span></td><td class="cnv">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="side-panel">
+          <div class="side-title">Diagnóstico · meta 20%</div>
+          <div class="side-verdict bad">3,7% · dado quebrado</div>
+          <ul class="opp">
+            <li><b>4 acima (376–408)</b> — volume impossível individualmente = atribuição errada, não sobrecarga real.</li>
+            <li>Mesmo com meta mais baixa (20%), estão 15–17pp abaixo.</li>
+            <li><b>Ação:</b> corrigir responsável no CRM antes de medir capacity.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SEM MAPEAMENTO -->
+    <div class="lead-block">
+      <div class="lead-head semmap"><span class="ln">Sem mapeamento na hierarquia</span><span class="lm">atribuição pendente</span>
+        <span class="meta">—</span><span class="lv">—</span></div>
+      <div class="lead-body">
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Executivo</th><th>Carteira</th><th>1pdd</th><th>5pdd Del</th><th class="meta">% Del</th><th>vs meta</th>
+              <th>5pdd Sal</th><th>% Sal</th><th>WIP</th><th class="vol-h">Volume</th><th>Conversão</th>
+            </tr></thead>
+            <tbody>
+              <tr class="flag"><td class="name">Luanna Brandão ⚠️</td><td class="num">267</td><td class="num">31</td><td class="num">6</td><td class="num meta">2,2%</td><td class="neutral">—</td><td class="num">1</td><td class="num">0,4%</td><td class="num">261</td><td class="vol"><span class="vol-tag acima">🔴 Acima</span></td><td class="cnv">—</td></tr>
+              <tr><td class="name">Dariane Oliveira</td><td class="num">13</td><td class="num">5</td><td class="num">4</td><td class="num meta">30,8%</td><td class="neutral">—</td><td class="num">2</td><td class="num">15,4%</td><td class="num">8</td><td class="vol"><span class="vol-tag abaixo">🟡 Abaixo</span></td><td class="cnv">—</td></tr>
+              <tr><td class="name">Leticia Rodrigues Borges</td><td class="num">3</td><td class="num">2</td><td class="num">1</td><td class="num meta">33,3%</td><td class="neutral">—</td><td class="num">1</td><td class="num">33,3%</td><td class="num">2</td><td class="vol"><span class="vol-tag abaixo">🟡 Abaixo</span></td><td class="cnv">—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="side-panel">
+          <div class="side-title">Diagnóstico</div>
+          <div class="side-verdict bad">atribuição pendente</div>
+          <ul class="opp">
+            <li><b>Luanna (267)</b> — acima da média, fora da hierarquia. Investigar.</li>
+            <li><b>Dariane / Leticia</b> — abaixo da média, convertem ok, sem liderança definida.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><span class="dot" style="background:#1a7f37"></span> 🟢 Volume dentro da média (65–115)</span>
+      <span><span class="dot" style="background:#cf222e"></span> 🔴 Acima (capacity em risco)</span>
+      <span><span class="dot" style="background:#bf8700"></span> 🟡 Abaixo (oportunidade de mais projetos)</span>
+      <span><span class="dot" style="background:#e6f4ea"></span> ✅ Conversão na meta</span>
+      <span><span class="dot" style="background:#9a9a9a"></span> 🎯 Oportunidade em conversão</span>
+    </div>
+  </section>
+
+  <!-- CONCLUSÃO -->
+  <section>
+    <div class="sec-label">Conclusão M0</div>
+    <h2>O que a leitura M0 mostra</h2>
+    <div class="grid grid-4">
+      <div class="card hot"><div class="k">Roberta · meta 44%</div><div class="v red">17,5%</div>
+        <div class="d">8 com volume certo, mas todos com conversão abaixo da meta. Gargalo é 1pdd→5pdd.</div></div>
+      <div class="card good"><div class="k">Julio · meta 33%</div><div class="v green">30,1%</div>
+        <div class="d">10 com volume certo, 3 na meta. Grupo mais saudável do time.</div></div>
+      <div class="card"><div class="k">Amanda · meta 20%</div><div class="v" style="color:#6b6b70">3,7%</div>
+        <div class="d">4 acima da média (376–408) = atribuição errada, não performance.</div></div>
+      <div class="card"><div class="k">Ações de volume</div><div class="v amber">2 EVs</div>
+        <div class="d">Ivan e Thais convertem acima da meta e estão abaixo da média → receber mais projetos.</div></div>
+    </div>
+  </section>
+
+  <!-- QUERY -->
+  <section>
+    <div class="sec-label">Query M0</div>
+    <h2>Como os números foram gerados</h2>
+    <p>Carteira M0 = projetos com <code>sale_won_at</code> em agosto/2026. WIP = projetos de agosto sem 5pdd em nenhuma frente.</p>
+<pre><span class="kw">WITH</span> leads <span class="kw">AS</span> (
+  <span class="kw">SELECT DISTINCT</span> crmdb_id, merchant_id,
+    <span class="kw">DATE</span>(sale_won_at) <span class="kw">AS</span> dt_ganho,
+    after_won_1st_concluded_order_date         <span class="kw">AS</span> d_1pdd,
+    after_won_5th_concluded_order_date_delivery <span class="kw">AS</span> d_5pdd_del,
+    after_won_5th_concluded_order_date_salao   <span class="kw">AS</span> d_5pdd_sal
+  <span class="kw">FROM</span> main.new_ventures_anotaai_leads.anotaai_leads_analysis
+  <span class="kw">WHERE</span> <span class="kw">DATE</span>(sale_won_at) &gt;= '2026-08-01' <span class="kw">AND</span> <span class="kw">DATE</span>(sale_won_at) &lt; '2026-09-01'
+),
+projeto <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> crmdb_id, project_responsible_name, project_responsible_id,
+    <span class="kw">ROW_NUMBER</span>() <span class="kw">OVER</span> (<span class="kw">PARTITION BY</span> crmdb_id <span class="kw">ORDER BY</span> project_created_timestamp <span class="kw">DESC</span>) <span class="kw">AS</span> rn
+  <span class="kw">FROM</span> anotaai.merchants.commercial_activation_v2
+),
+base <span class="kw">AS</span> (
+  <span class="kw">SELECT</span> l.crmdb_id, l.dt_ganho, l.d_1pdd, l.d_5pdd_del, l.d_5pdd_sal,
+    p.project_responsible_name <span class="kw">AS</span> ev, p.project_responsible_id <span class="kw">AS</span> ev_id
+  <span class="kw">FROM</span> leads l
+  <span class="kw">LEFT JOIN</span> projeto p <span class="kw">ON</span> l.crmdb_id = p.crmdb_id <span class="kw">AND</span> p.rn = 1
+  <span class="kw">WHERE</span> p.project_responsible_name <span class="kw">IS NOT NULL</span>
+    <span class="kw">AND</span> p.project_responsible_name <span class="kw">NOT IN</span> ('Self','BOT Sofia LLM','iFood Salesforce',
+        'Salesforce Inbound','Trial AnotaAI','','Reciclagem','iFood SPI','iFood SPE','Inproc','Expansão iFood')
+)
+<span class="kw">SELECT</span>
+  ev, ev_id,
+  <span class="kw">COUNT</span>(*) <span class="kw">AS</span> carteira_m0,
+  <span class="kw">SUM</span>(<span class="kw">CASE WHEN</span> d_1pdd    <span class="kw">IS NOT NULL THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> pdd1,
+  <span class="kw">SUM</span>(<span class="kw">CASE WHEN</span> d_5pdd_del <span class="kw">IS NOT NULL THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> pdd5_del,
+  <span class="kw">SUM</span>(<span class="kw">CASE WHEN</span> d_5pdd_sal <span class="kw">IS NOT NULL THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> pdd5_sal,
+  <span class="kw">SUM</span>(<span class="kw">CASE WHEN</span> d_5pdd_del <span class="kw">IS NULL AND</span> d_5pdd_sal <span class="kw">IS NULL THEN</span> 1 <span class="kw">ELSE</span> 0 <span class="kw">END</span>) <span class="kw">AS</span> wip_m0
+<span class="kw">FROM</span> base
+<span class="kw">GROUP BY</span> ev, ev_id
+<span class="kw">ORDER BY</span> carteira_m0 <span class="kw">DESC</span></pre>
+  </section>
+
+  <footer>
+    Fonte: Databricks · coorte M0 (sale_won_at em ago/2026) · % Del = 5pdd delivery ÷ carteira M0 ·
+    Metas: Roberta 44% · Julio 33% · Amanda 20% · Média ideal de projetos = 86/EV
+  </footer>
+</div>
+</body>
+</html>
